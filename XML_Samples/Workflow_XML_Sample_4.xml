@@ -1,0 +1,95 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    
+    <mxCell id="lane1" value="구매팀" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=40;fillColor=#F5F5F5;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="400" height="1020" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="lane2" value="품질보증팀" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=40;fillColor=#F5F5F5;" vertex="1" parent="1">
+      <mxGeometry x="400" y="0" width="400" height="1020" as="geometry" />
+    </mxCell>
+
+    <mxCell id="start" value="신규 협력업체 발굴" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="lane1">
+      <mxGeometry x="140" y="40" width="120" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="task1" value="[이메일] 제안서 및 서류 접수" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane1">
+      <mxGeometry x="130" y="160" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="dec1" value="기초 서류 합격?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="lane1">
+      <mxGeometry x="150" y="280" width="100" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="task2_reject" value="[이메일] 탈락 통보" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane1">
+      <mxGeometry x="280" y="400" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="task3_reg" value="[ERP] 협력업체 정식 등록" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane1">
+      <mxGeometry x="130" y="760" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="db1" value="[ERP] 마스터 DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="lane1">
+      <mxGeometry x="160" y="880" width="80" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="task4_req" value="[사내망] 현장 평가 일정 수립" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane2">
+      <mxGeometry x="130" y="400" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="task5_eval" value="[현장] 공정 감사 및 평가" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane2">
+      <mxGeometry x="130" y="520" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="dec2" value="기준 점수 통과?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="lane2">
+      <mxGeometry x="150" y="640" width="100" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="task6_improve" value="[문서] 개선 조치안 요구" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane2">
+      <mxGeometry x="280" y="760" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="start" target="task1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="task1" target="dec1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge3" value="아니오 (불합격)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dec1" target="task2_reject">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge4" value="예 (합격)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dec1" target="task4_req">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="task4_req" target="task5_eval">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="task5_eval" target="dec2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge7" value="아니오 (미달)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dec2" target="task6_improve">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge8" value="개선 완료 후 재평가" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="task6_improve" target="task5_eval">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge9" value="예 (통과)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dec2" target="task3_reg">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge10" value="업로드" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=2;" edge="1" parent="1" source="task3_reg" target="db1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

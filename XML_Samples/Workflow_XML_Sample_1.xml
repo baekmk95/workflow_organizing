@@ -1,0 +1,63 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    
+    <mxCell id="lane1" value="로컬 개발 환경" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=40;fillColor=#F5F5F5;" vertex="1" parent="1">
+      <mxGeometry x="0" y="0" width="400" height="650" as="geometry" />
+    </mxCell>
+    <mxCell id="lane2" value="Cloudflare 파이프라인" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=40;fillColor=#F5F5F5;" vertex="1" parent="1">
+      <mxGeometry x="400" y="0" width="400" height="650" as="geometry" />
+    </mxCell>
+
+    <mxCell id="dev_start" value="앱 개발 시작" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="lane1">
+      <mxGeometry x="130" y="40" width="140" height="60" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="dev_task1" value="[VS Code] 코드 작성 및 커밋" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane1">
+      <mxGeometry x="130" y="160" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="dev_task2" value="[PC] 에러 수정 및 재커밋" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane1">
+      <mxGeometry x="250" y="400" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cf_task1" value="[GitHub] 빌드 트리거" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane2">
+      <mxGeometry x="130" y="280" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cf_dec1" value="빌드 성공?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="lane2">
+      <mxGeometry x="150" y="400" width="100" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cf_task2" value="[Pages] 자동 배포 처리" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="lane2">
+      <mxGeometry x="130" y="550" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cf_db" value="[서버] 호스팅 공간" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="lane2">
+      <mxGeometry x="300" y="535" width="80" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dev_start" target="dev_task1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dev_task1" target="cf_task1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="cf_task1" target="cf_dec1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="edge4" value="아니오 (에러)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="cf_dec1" target="dev_task2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="edge5" value="예 (성공)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="cf_dec1" target="cf_task2">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="edge6" value="업로드" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeWidth=2;" edge="1" parent="1" source="cf_task2" target="cf_db">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="edge7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="dev_task2" target="cf_task1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
